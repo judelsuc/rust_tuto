@@ -61,6 +61,23 @@ fn main() {
   }
   ```
 
+## Function Pointers in Rust
+Rust supports function pointers, which let you store and pass functions as values. The type for a function pointer is written as `fn(param_types) -> return_type`.
+
+**Example:**
+```rust
+fn add(a: i32, b: i32) -> i32 {
+    a + b
+}
+
+fn main() {
+    let f: fn(i32, i32) -> i32 = add;
+    let result = f(2, 3);
+    println!("Result: {}", result);
+}
+```
+You can pass function pointers to other functions, store them in variables, and use them like in C, but with Rust's safety guarantees.
+
 ---
 
 **Next:** Ownership, borrowing, and lifetimes in Rust.
