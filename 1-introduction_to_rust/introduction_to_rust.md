@@ -1,3 +1,6 @@
+### Note on Power Operator
+Rust does not have a built-in power operator like `**` (as in Python) or `^` (as in some other languages). To perform exponentiation, use the `pow` method for integers (e.g., `x.pow(3)`) or the `powf`/`powi` methods for floating-point numbers (e.g., `x.powf(2.0)`).
+
 # Introduction to Rust
 
 Welcome to Rust! In this chapter, you'll learn what Rust is, why it's popular, and how to set up your environment to start coding.
@@ -54,6 +57,14 @@ You can compile and run a standalone Rust file (not part of a Cargo project) usi
    - On Linux/macOS: `./hello_world`
 
 This is useful for quickly testing small examples without creating a full Cargo project.
+
+
+## Operators in Rust
+Rust supports a variety of operators for working with values:
+- **Unary operators**: operate on a single value (e.g., `-a` for negation, `!a` for logical NOT, `*a` for dereference).
+- **Binary operators**: operate on two values (e.g., `+`, `-`, `*`, `/`, `%` for arithmetic; `==`, `!=`, `<`, `>` for comparison; `&&`, `||` for logical operations; `&`, `|`, `^`, `<<`, `>>` for bitwise operations).
+
+You will see these operators in action throughout the course. For a full list and detailed examples, see the dedicated chapter on operators.
 
 ## Your First Rust Program
 Let's write a simple "Hello, world!" program. See the `examples` folder for the code.
