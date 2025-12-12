@@ -15,19 +15,34 @@ In this chapter, you'll learn how to define and use functions, pass parameters, 
   }
   ```
 
+
 ## Function Parameters and Return Values
 - Specify parameter types and return types.
-- Example:
-  ```rust
-  fn add(a: i32, b: i32) -> i32 {
-      a + b
-  }
 
-  fn main() {
-      let sum = add(2, 3);
-      println!("Sum: {}", sum);
-  }
-  ```
+### How return works in Rust
+- Rust functions return the value of the last expression automatically, without needing the `return` keyword.
+- If you use a semicolon at the end of the last line, it becomes a statement and does not return a value.
+- You can also use the `return` keyword to return early or explicitly.
+
+**Examples:**
+```rust
+fn add(a: i32, b: i32) -> i32 {
+  a + b // implicit return (no semicolon)
+}
+
+fn double(x: i32) -> i32 {
+  return x * 2; // explicit return
+}
+
+fn nothing() {
+  // returns the unit type () implicitly
+}
+```
+
+fn main() {
+  let sum = add(2, 3);
+  println!("Sum: {}", sum);
+}
 
 ## Organizing Code with Modules
 - Use `mod` to declare modules and organize code into files.
