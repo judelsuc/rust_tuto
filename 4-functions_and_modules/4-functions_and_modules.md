@@ -1,3 +1,4 @@
+
 # Functions and Modules
 
 In this chapter, you'll learn how to define and use functions, pass parameters, return values, and organize code with modules.
@@ -78,6 +79,42 @@ fn main() {
 ```
 You can pass function pointers to other functions, store them in variables, and use them like in C, but with Rust's safety guarantees.
 
+> **Note:** In Rust, the exclamation mark `!` at the end of `println!` (and similar macros like `format!`, `vec!`, etc.) indicates that it is a macro, not a regular function. Macros can take variable numbers of arguments and perform code generation at compile time.
+
+
+## Macros in Rust
+Macros are a powerful feature in Rust that allow you to write code that writes other code (metaprogramming). Macros can take a variable number of arguments and generate code at compile time.
+
+- Macros are invoked with a `!` at the end of their name, e.g., `println!`, `vec!`, `format!`.
+- They are used for tasks like code generation, conditional compilation, and more.
+
+**Examples:**
+```rust
+println!("Hello, {}!", name); // prints formatted text
+let v = vec![1, 2, 3]; // creates a vector
+```
+
+Macros are different from functions: they operate on the code itself before it is compiled, allowing for more flexibility and power, but also requiring more care.
+
+## Defining Your Own Macros
+You can define your own macros in Rust using the `macro_rules!` keyword. Macros allow you to write code that generates other code at compile time.
+
+**Example:**
+```rust
+macro_rules! say_hello {
+  () => {
+    println!("Hello from a macro!");
+  };
+}
+
+fn main() {
+  say_hello!();
+}
+```
+
+This macro, when invoked with `say_hello!()`, expands to a `println!` statement. Macros can be much more complex, taking arguments and matching patterns, but this is the basic syntax.
+
 ---
 
 **Next:** Ownership, borrowing, and lifetimes in Rust.
+
