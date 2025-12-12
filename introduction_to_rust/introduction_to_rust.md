@@ -17,11 +17,26 @@ Rust is a modern, systems-level programming language focused on safety, speed, a
 - Excellent for systems programming, web servers, CLI tools, and more
 - Growing community and ecosystem
 
+
 ## Setting Up Rust
 1. **Install Rust**: Visit [https://rustup.rs](https://rustup.rs) and follow the instructions for your OS.
-2. **Verify Installation**:
+2. **Install GCC (MinGW) for Windows using MSYS2**:
+    - Download and install MSYS2 from [https://www.msys2.org/](https://www.msys2.org/)
+    - Open the MSYS2 terminal and update the package database:
+       - `pacman -Syu`
+    - Close and reopen the MSYS2 terminal, then install the MinGW-w64 GCC toolchain:
+       - For 64-bit: `pacman -S mingw-w64-x86_64-gcc`
+    - Add the `C:\msys64\mingw64\bin` directory to your system `PATH` environment variable.
+    - Open a new terminal (not MSYS2) and run: `gcc --version` to verify the installation.
+3. **Configure Rust to Use GCC**:
+   - When installing Rust with rustup, choose the "default host" as `x86_64-pc-windows-gnu` (not MSVC).
+   - If Rust is already installed, you can add the GNU toolchain with:
+     - `rustup toolchain install stable-x86_64-pc-windows-gnu`
+     - `rustup default stable-x86_64-pc-windows-gnu`
+   - You can check your toolchain with `rustup show`.
+4. **Verify Installation**:
    - Open a terminal and run: `rustc --version` and `cargo --version`
-3. **Hello, World!**
+5. **Hello, World!**
    - Create a new project: `cargo new hello_rust`
    - Navigate to the project: `cd hello_rust`
    - Build and run: `cargo run`
