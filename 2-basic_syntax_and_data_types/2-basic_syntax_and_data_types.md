@@ -1,3 +1,4 @@
+
 # Basic Syntax and Data Types
 
 In this chapter, you'll learn about Rust's basic syntax, variables, mutability, and the main data types.
@@ -59,9 +60,48 @@ Unlike vectors, you cannot insert new elements into tuples or arrays after they 
 
 If you need a growable collection, use a `Vec<T>` (vector) instead.
 
+
 ## Basic Input/Output
 - Use `println!` for output.
 - For input, use the `std::io` module (see examples).
+
+### String Formatting
+Rust uses curly braces `{}` as placeholders in format strings. You can insert values into strings using `println!`, `format!`, or `eprintln!`:
+
+```rust
+let name = "Alice";
+let age = 30;
+println!("My name is {} and I am {} years old.", name, age);
+```
+
+You can also use named arguments:
+```rust
+println!("{name} is {age} years old.", name = name, age = age);
+```
+
+For debug output, use `{:?}`:
+```rust
+let numbers = vec![1, 2, 3];
+println!("Numbers: {:?}", numbers);
+```
+### Formatting Floats and Numbers
+You can control the formatting of numbers, including floats and integers, using format specifiers similar to printf:
+
+- **Floats:**
+  ```rust
+  let pi = 3.14159;
+  println!("{:.2}", pi); // prints 3.14
+  println!("{:8.3}", pi); // width 8, 3 decimals: '   3.142'
+  ```
+- **Hexadecimal, Octal, Binary:**
+  ```rust
+  let n = 255;
+  println!("{:x}", n); // hexadecimal: ff
+  println!("{:X}", n); // uppercase hex: FF
+  println!("{:o}", n); // octal: 377
+  println!("{:b}", n); // binary: 11111111
+  ```
+You can combine these with other formatting options for more control over output.
 
 ---
 
