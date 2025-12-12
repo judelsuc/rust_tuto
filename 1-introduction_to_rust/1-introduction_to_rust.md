@@ -66,6 +66,15 @@ You will see these operators in action throughout the course. For a full list an
 ### Note on Power Operator
 Rust does not have a built-in power operator like `**` (as in Python) or `^` (as in some other languages). To perform exponentiation, use the `pow` method for integers (e.g., `x.pow(3)`) or the `powf`/`powi` methods for floating-point numbers (e.g., `x.powf(2.0)`).
 
+## Rust Naming Conventions
+Rust follows specific naming conventions to make code more readable and consistent:
+- **Variables and functions:** use snake_case (e.g., `my_variable`, `do_something()`)
+- **Structs and enums:** use CamelCase (e.g., `MyStruct`, `MyEnum`)
+- **Constants and statics:** use SCREAMING_SNAKE_CASE (e.g., `MAX_POINTS`)
+- **Traits:** use CamelCase (e.g., `Display`, `Write`)
+
+Following these conventions helps your code fit in with the wider Rust ecosystem and makes it easier for others to read and maintain.
+
 ## Your First Rust Program
 Let's write a simple "Hello, world!" program. See the `examples` folder for the code.
 
