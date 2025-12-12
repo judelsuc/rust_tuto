@@ -41,6 +41,20 @@ Rust is a modern, systems-level programming language focused on safety, speed, a
    - Navigate to the project: `cd hello_rust`
    - Build and run: `cargo run`
 
+
+## Compiling and Running a Single Example File
+You can compile and run a standalone Rust file (not part of a Cargo project) using the `rustc` command directly:
+
+1. Open a terminal and navigate to the folder containing your `.rs` file (e.g., `cd introduction_to_rust/examples`).
+2. Compile the file:
+   - `rustc hello_world.rs`
+3. This will produce an executable (e.g., `hello_world.exe` on Windows).
+4. Run the executable:
+   - On Windows: `hello_world.exe`
+   - On Linux/macOS: `./hello_world`
+
+This is useful for quickly testing small examples without creating a full Cargo project.
+
 ## Your First Rust Program
 Let's write a simple "Hello, world!" program. See the `examples` folder for the code.
 
