@@ -47,20 +47,23 @@ fn main() {
 
 ## Organizing Code with Modules
 - Use `mod` to declare modules and organize code into files.
-- Example:
-  ```rust
-  // main.rs
-  mod math;
+- You can use the `use` keyword to bring items from a module into scope, so you don't need to use the module prefix every time.
 
-  fn main() {
-      println!("2 + 3 = {}", math::add(2, 3));
-  }
+**Example:**
+```rust
+// main.rs
+mod math;
+use math::add; // now you can call add() directly
 
-  // math.rs
-  pub fn add(a: i32, b: i32) -> i32 {
-      a + b
-  }
-  ```
+fn main() {
+  println!("2 + 3 = {}", add(2, 3));
+}
+
+// math.rs
+pub fn add(a: i32, b: i32) -> i32 {
+  a + b
+}
+```
 
 ## Function Pointers in Rust
 Rust supports function pointers, which let you store and pass functions as values. The type for a function pointer is written as `fn(param_types) -> return_type`.
