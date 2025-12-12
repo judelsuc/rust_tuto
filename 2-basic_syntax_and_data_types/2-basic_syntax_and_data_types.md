@@ -41,6 +41,23 @@ In Rust, variables are **immutable** by default. This means that once a value is
   let arr = [1, 2, 3, 4, 5];
   let first = arr[0];
   ```
+## Difference Between Tuples and Arrays
+**Tuples:**
+- Can contain elements of different types (e.g., `(i32, f64, char)`).
+- Each position in the tuple can have a different type.
+- Access elements by position (e.g., `tup.0`, `tup.1`).
+
+**Arrays:**
+- All elements must have the same type (e.g., `[i32; 5]`).
+- Fixed length, known at compile time.
+- Access elements by index (e.g., `arr[0]`).
+
+## Inserting into Tuples and Arrays
+Unlike vectors, you cannot insert new elements into tuples or arrays after they are created. Both tuples and arrays have a fixed size:
+- **Tuples:** The number and types of elements are fixed at creation. You cannot add or remove elements.
+- **Arrays:** The length is fixed at creation. You cannot push or insert new elements.
+
+If you need a growable collection, use a `Vec<T>` (vector) instead.
 
 ## Basic Input/Output
 - Use `println!` for output.
